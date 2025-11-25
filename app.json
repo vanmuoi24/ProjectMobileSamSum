@@ -1,29 +1,38 @@
 {
   "expo": {
-    "name": "myApp",
-    "slug": "myApp",
+    "name": "VssID",
+    "slug": "vssid",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
+      "image": "./assets/imageLoading.png",
+      "resizeMode": "cover",
       "backgroundColor": "#ffffff"
     },
-    "ios": {
-      "supportsTablet": true
-    },
     "android": {
+      "package": "com.muoi123.myApp",
+      "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/logoID.png",
+        "resizeMode": "cover",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.muoi123.myApp",
+      "splash": {
+        "image": "./assets/imageLoading.png",
+        "resizeMode": "cover",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "extra": {
+      "eas": {
+        "projectId": "ee1456dd-f077-46e2-93f1-b8c021165ffa"
+      }
     }
   }
 }
