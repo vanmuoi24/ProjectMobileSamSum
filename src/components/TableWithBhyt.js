@@ -1,5 +1,5 @@
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { FontAwesome } from "@expo/vector-icons";
 import ViewDetailModal from "../screens/ViewDetail";
 import { useState } from "react";
 import dayjs from "dayjs";
@@ -7,6 +7,7 @@ import dayjs from "dayjs";
 export default function TableWithBhyt({ item, onOpenModal }) {
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedData, setSelectedData] = useState(null);
+
   function formatDate(dateString) {
     if (!dateString) return "";
     return dayjs(dateString).format("MM/YYYY");
@@ -14,49 +15,52 @@ export default function TableWithBhyt({ item, onOpenModal }) {
 
   return (
     <View style={styles.table}>
-      {/* Header */}
+      {/* HEADER */}
       <View style={[styles.row, styles.header]}>
-        <View style={[styles.cell, { flex: 1.5 }]}>
+        <View style={[styles.cell, { flex: 1 }]}>
           <Text style={styles.headerText}>Từ tháng</Text>
         </View>
-        <View style={[styles.cell, { flex: 1 }]}>
-          <Text style={styles.headerText}>Đến tháng</Text>
+        <View style={[styles.cell, { width: 67 }]}>
+          <Text style={[styles.headerText, { width: 54 }]}>Đến tháng</Text>
         </View>
-        <View style={[styles.cell, { flex: 2.6 }]}>
+        <View style={[styles.cell, { flex: 2.8 }]}>
           <Text style={styles.headerText}>Đơn vị</Text>
         </View>
-        <View style={[styles.cell, { flex: 0.8, borderRightWidth: 0 }]}>
+        <View style={[styles.cell, { flex: 0.5, borderRightWidth: 0 }]}>
           <Text style={styles.headerText}></Text>
         </View>
       </View>
 
-      {/* Body */}
+      {/* BODY */}
+
       {item.data.map((dataItem, idx) => (
         <View
           key={idx}
           style={[styles.row, idx % 2 === 0 && { backgroundColor: "#fdfdfd" }]}
         >
-          <View style={[styles.cell, { flex: 1.3 }]}>
+          <View style={[styles.cell, { flex: 1 }]}>
             <Text style={styles.textCell}>{formatDate(dataItem.tu)}</Text>
           </View>
-          <View style={[styles.cell, { flex: 1.2 }]}>
+
+          <View style={[styles.cell, { flex: 1 }]}>
             <Text style={styles.textCell}>{formatDate(dataItem.den)}</Text>
           </View>
-          <View style={[styles.cell, { flex: 2.6 }]}>
+
+          <View style={[styles.cell, { flex: 2.8, borderLeftWidth: 0 }]}>
             <Text style={styles.textCell}>{dataItem.donvi}</Text>
           </View>
 
           <TouchableOpacity
             style={[
               styles.cell,
-              { flex: 0.6, alignItems: "center", borderRightWidth: 0 },
+              { flex: 0.5, borderRightWidth: 0, alignItems: "center" },
             ]}
             onPress={() => {
               setModalVisible(true);
               setSelectedData(dataItem);
             }}
           >
-            <Ionicons name="eye-outline" size={18} color="#1976d2" />
+            <FontAwesome name="eye" size={19.5} color="#3766a1" />
           </TouchableOpacity>
         </View>
       ))}
@@ -69,78 +73,43 @@ export default function TableWithBhyt({ item, onOpenModal }) {
     </View>
   );
 }
+
 const styles = StyleSheet.create({
   table: {
-    borderColor: "#3766a1",
-    borderLeftWidth: 0.5,
+    borderColor: "#c7dcfc",
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 0,
 
-    overflow: "hidden",
     backgroundColor: "#fff",
+    overflow: "hidden",
   },
   row: {
     flexDirection: "row",
-    borderBottomWidth: 0.5,
-    borderColor: "#3766a1",
+    borderBottomWidth: 1,
+    borderColor: "#c7dcfc",
   },
   header: {
     backgroundColor: "#3766a1",
   },
-
   cell: {
-    borderRightWidth: 0.5,
-    borderColor: "#3766a1",
-    justifyContent: "center", // giữa trên–dưới
-    alignItems: "center", // giữa trái–phải
-    paddingVertical: 2,
-  },
-  textCell: {
-    textAlign: "center",
-    fontSize: 13,
-    paddingVertical: 13,
+    borderRightWidth: 1,
+    borderColor: "#c7dcfc",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingVertical: 4,
+    paddingLeft: 4,
+    paddingRight: 4,
   },
   headerText: {
     color: "#fff",
-    alignItems: "center",
+    fontSize: 12,
     textAlign: "center",
-    justifyContent: "center",
-    fontSize: 13,
   },
-  tabRow: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    paddingVertical: 9,
-    backgroundColor: "#fff",
-  },
-  tabItem: {
-    alignItems: "center",
-    paddingHorizontal: 3,
-  },
-  tabItemActive: {
-    // backgroundColor: "#e3f2fd",
-  },
-  tabText: { color: "#888" },
-  tabActive: { color: "#0071CE", fontWeight: "bold" },
-  indicatorContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    paddingVertical: 10,
-    gap: 8,
-  },
-  indicator: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: "#ccc",
-  },
-  indicatorActive: {
-    backgroundColor: "#0071CE",
-    width: 24,
-  },
-  viewtable: {
-    marginTop: 6,
-    paddingLeft: 9,
-    paddingRight: 9,
-    flex: 1,
+  textCell: {
+    fontSize: 12,
+    color: "#777",
+    textAlign: "center",
+    paddingVertical: 5,
   },
 });

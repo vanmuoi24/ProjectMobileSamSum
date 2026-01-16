@@ -14,13 +14,13 @@ export default function TableWithoutBhyt({ item, onOpenModal }) {
   return (
     <View style={styles.table}>
       <View style={[styles.row, styles.header]}>
-        <View style={[styles.cell, { flex: 1.5 }]}>
+        <View style={[styles.cell, { flex: 1.6 }]}>
           <Text style={styles.headerText}>Từ tháng</Text>
         </View>
-        <View style={[styles.cell, { flex: 1.3 }]}>
-          <Text style={styles.headerText}>Đến tháng</Text>
+        <View style={[styles.cell, { width: 60 }]}>
+          <Text style={[styles.headerText, { width: 50 }]}>Đến tháng</Text>
         </View>
-        <View style={[styles.cell, { flex: 2.6 }]}>
+        <View style={[styles.cell, { flex: 2 }]}>
           <Text style={styles.headerText}>Đơn vị</Text>
         </View>
         <View style={[styles.cell, { flex: 1.9 }]}>
@@ -36,22 +36,22 @@ export default function TableWithoutBhyt({ item, onOpenModal }) {
           key={idx}
           style={[styles.row, idx % 2 === 0 && { backgroundColor: "#fdfdfd" }]}
         >
-          <View style={[styles.cell, { flex: 1.5 }]}>
+          <View style={[styles.cell, { flex: 1.6 }]}>
             <Text style={styles.textCell}>{formatDate(dataItem.tu)}</Text>
           </View>
-          <View style={[styles.cell, { flex: 1.5 }]}>
+          <View style={[styles.cell, { flex: 1.6 }]}>
             <Text style={styles.textCell}>{formatDate(dataItem.den)}</Text>
           </View>
-          <View style={[styles.cell, { flex: 2.4 }]}>
+          <View style={[styles.cell, { flex: 2 }]}>
             <Text style={styles.textCell}>{dataItem.donvi}</Text>
           </View>
-          <View style={[styles.cell, { flex: 2.3 }]}>
+          <View style={[styles.cell, { flex: 2.1 }]}>
             <Text style={styles.textCell}>{dataItem.nghe}</Text>
           </View>
           <TouchableOpacity
             style={[
               styles.cell,
-              { flex: 0.6, alignItems: "center", borderRightWidth: 0 },
+              { flex: 0.7, alignItems: "center", borderRightWidth: 0 },
             ]}
             onPress={() => {
               setModalVisible(true);
@@ -62,7 +62,7 @@ export default function TableWithoutBhyt({ item, onOpenModal }) {
               name="eye"
               size={20}
               color="#3766a1"
-              style={{ marginLeft: 3 }}
+              style={{ marginLeft: 0, padding: 0 }}
             />
           </TouchableOpacity>
         </View>
@@ -95,26 +95,30 @@ const styles = StyleSheet.create({
   cell: {
     borderRightWidth: 0.5,
     borderColor: "#3766a1",
-    justifyContent: "center", // giữa trên–dưới
-    alignItems: "center", // giữa trái–phải
-    paddingVertical: 2,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingVertical: 4,
+    borderBottomWidth: 0.1,
+    paddingLeft: 4,
+    paddingRight: 4,
   },
   textCell: {
     textAlign: "center",
-    fontSize: 13,
-    paddingVertical: 13,
+    fontSize: 12,
+    paddingVertical: 5,
+    color: "#777",
   },
   headerText: {
     color: "#fff",
     alignItems: "center",
     textAlign: "center",
     justifyContent: "center",
-    fontSize: 13,
+    fontSize: 12,
   },
   tabRow: {
     flexDirection: "row",
     justifyContent: "space-around",
-    paddingVertical: 9,
+    paddingVertical: 10,
     backgroundColor: "#fff",
   },
   tabItem: {

@@ -1,15 +1,25 @@
 import React from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  StatusBar,
-  TouchableOpacity,
-} from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
+import { useNavigation } from "@react-navigation/native";
+
 export default function Header({ title, onPressMenu }) {
+  const navigation = useNavigation();
+
+  const isMainScreen = title === "QUẢN LÝ CÁ NHÂN";
+
+  const handleLeftPress = () => {
+    if (isMainScreen) {
+      onPressMenu && onPressMenu();
+    } else {
+      // quay lại hoặc navigate về màn cụ thể
+      // navigation.goBack();
+      navigation.navigate("PersonalManagement");
+    }
+  };
+
   return (
     <LinearGradient
       colors={["#0071CE", "#00AAED"]}
@@ -18,13 +28,29 @@ export default function Header({ title, onPressMenu }) {
       style={styles.headerGradient}
     >
       <View style={styles.headerContent}>
-        <TouchableOpacity onPress={onPressMenu}>
-          <Ionicons name="menu" size={28} color="#fff" />
+        {/* Nút bên trái */}
+        <TouchableOpacity onPress={handleLeftPress}>
+          {isMainScreen ? (
+            <Ionicons name="menu" size={28} color="#fff" />
+          ) : (
+            <MaterialIcons name="arrow-back-ios-new" size={24} color="#fff" />
+          )}
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>{title}</Text>
-        <View style={styles.headerRight}>
-          <FontAwesome name="bell" size={24} color="white" />
-        </View>
+
+        {/* Tiêu đề */}
+        <Text style={styles.headerTitle} numberOfLines={1}>
+          {title}
+        </Text>
+
+        {/* Nút bên phải */}
+        {isMainScreen ? (
+          <View style={styles.headerRight}>
+            <FontAwesome name="bell" size={24} color="#fff" />
+          </View>
+        ) : (
+          // để 1 view trống giữ cân layout
+          <View style={{ width: 24 }} />
+        )}
       </View>
     </LinearGradient>
   );
@@ -51,11 +77,5 @@ const styles = StyleSheet.create({
   headerRight: {
     flexDirection: "row",
     alignItems: "center",
-  },
-  badge: {
-    backgroundColor: "",
-    borderRadius: 12,
-    paddingHorizontal: 6,
-    marginLeft: 6,
   },
 });

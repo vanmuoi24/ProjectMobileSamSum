@@ -9,6 +9,7 @@ import {
   Image,
   StatusBar as RNStatusBar,
   Platform,
+  ScrollView,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Header from "../components/Header";
@@ -61,9 +62,9 @@ const TableScreen = ({ navigation }) => {
 
         const [resBhxh, resBhtn, resBhtnld, resBhyt] = await Promise.all([
           getPartionByIdByType(idUser.id, "BHXH"),
-          getPartionByIdByType(idUser.id, "BHTN"),
-          getPartionByIdByType(idUser.id, "BHTNLD_BNN"),
-          getPartionByIdByType(idUser.id, "BHYT"),
+          getPartionByIdByType(idUser.id, "BHXH"),
+          getPartionByIdByType(idUser.id, "BHXH"),
+          getPartionByIdByType(idUser.id, "BHXH"),
         ]);
 
         if (resBhxh?.data?.success) {
@@ -104,30 +105,44 @@ const TableScreen = ({ navigation }) => {
   }, []);
 
   // utils/dateUtils.js
-  const calculateContinuousTime = (dataList = []) => {
-    if (!dataList.length) return { years: 0, months: 0, text: "0 tháng" };
+    const calculateContinuousTime = (dataList = []) => {
+    if (!dataList.length) {
+      return { years: 0, months: 0, totalMonths: 0, text: "0 tháng" };
+    }
 
-    // Tìm startDate nhỏ nhất và endDate lớn nhất
-    const start = dayjs(
-      dataList.reduce(
-        (min, item) => (item.startDate < min ? item.startDate : min),
-        dataList[0].startDate
-      )
-    );
+    let totalMonths = 0;
 
-    const end = dayjs(
-      dataList.reduce(
-        (max, item) => (item.endDate > max ? item.endDate : max),
-        dataList[0].endDate
-      )
-    );
+    dataList.forEach((item) => {
+      if (!item.startDate || !item.endDate) return;
 
-    const totalMonths = end.diff(start, "month");
+      const start = dayjs(item.startDate).startOf("month");
+      const end = dayjs(item.endDate).startOf("month");
+
+      // số tháng của từng giai đoạn (tính cả tháng đầu & cuối)
+      const months =
+        end.year() * 12 + end.month() - (start.year() * 12 + start.month()) + 1;
+
+      if (months > 0) {
+        totalMonths += months;
+      }
+    });
+
     const years = Math.floor(totalMonths / 12);
     const months = totalMonths % 12;
 
-    return { years, months, text: `${years} năm ${months} tháng` };
+    let text = "";
+    if (years > 0) text += `${years} năm `;
+    if (months > 0) text += `${months} tháng`;
+    if (!text) text = "0 tháng";
+
+    return {
+      years,
+      months,
+      totalMonths,
+      text: text.trim(),
+    };
   };
+
 
   const tabsData = useMemo(
     () => [
@@ -138,51 +153,58 @@ const TableScreen = ({ navigation }) => {
         title: "Quá trình tham gia Bảo hiểm xã hội",
         totalTime: totalBhxhTime,
         lateTime: "0 tháng",
-        data: (dataBhxh || []).map((item) => ({
-          tu: item.startDate,
-          den: item.endDate,
-          donvi: item.companyName || "Không rõ",
-          nghe: item.position || "Không rõ",
-          diachilamviec: item.workplaceAddress || "Không rõ",
-          loaitien: item.currency || "VND",
-          tienluongdongbhxh: item.insuranceSalary || "Không rõ",
-          mucluong: item.salary || "Không rõ",
-        })),
+        data: [...(dataBhxh || [])]
+          .sort((a, b) => new Date(b.endDate) - new Date(a.endDate))
+          .map((item) => ({
+            tu: item.startDate,
+            den: item.endDate,
+            donvi: item.companyName || "Không rõ",
+            nghe: item.position || "Không rõ",
+            diachilamviec: item.workplaceAddress || "Không rõ",
+            loaitien: item.currency || "VND",
+            tienluongdongbhxh: item.insuranceSalary || "Không rõ",
+            mucluong: item.salary || "Không rõ",
+          })),
       },
       {
         id: 1,
         icon: SVGComponent,
         lable: "BHTN",
         title: "Quá trình tham gia Bảo hiểm thất nghiệp",
+        lateTime: "0 tháng",
+
         totalTime: totalBhtnTime,
-        data: (data1 || []).map((item) => ({
-          tu: item.startDate,
-          den: item.endDate,
-          donvi: item.companyName || "Không rõ",
-          nghe: item.position || "Không rõ",
-          diachilamviec: item.workplaceAddress || "Không rõ",
-          loaitien: item.currency || "VND",
-          tienluongdongbhxh: item.insuranceSalary || "Không rõ",
-          mucluong: item.salary || "Không rõ",
-        })),
+        data: [...(dataBhxh || [])]
+          .sort((a, b) => new Date(b.endDate) - new Date(a.endDate))
+          .map((item) => ({
+            tu: item.startDate,
+            den: item.endDate,
+            donvi: item.companyName || "Không rõ",
+            nghe: item.position || "Không rõ",
+            diachilamviec: item.workplaceAddress || "Không rõ",
+            loaitien: item.currency || "VND",
+            tienluongdongbhxh: item.insuranceSalary || "Không rõ",
+            mucluong: item.salary || "Không rõ",
+          })),
       },
       {
         id: 2,
         icon: BHTN,
         lable: "BHTNLD-BNN",
-        title: "Quá trình tham gia Bảo hiểm tai nạn lao động",
+        title: "Quá trình tham gia Bảo hiểm tai nạn lao động, bệnh nghề nghiệp",
         totalTime: totalBhtnldTime,
-
-        data: (data2 || []).map((item) => ({
-          tu: item.startDate,
-          den: item.endDate,
-          donvi: item.companyName || "Không rõ",
-          nghe: item.position || "Không rõ",
-          diachilamviec: item.workplaceAddress || "Không rõ",
-          loaitien: item.currency || "VND",
-          tienluongdongbhxh: item.insuranceSalary || "Không rõ",
-          mucluong: item.salary || "Không rõ",
-        })),
+        data: [...(dataBhxh || [])]
+          .sort((a, b) => new Date(b.endDate) - new Date(a.endDate))
+          .map((item) => ({
+            tu: item.startDate,
+            den: item.endDate,
+            donvi: item.companyName || "Không rõ",
+            nghe: item.position || "Không rõ",
+            diachilamviec: item.workplaceAddress || "Không rõ",
+            loaitien: item.currency || "VND",
+            tienluongdongbhxh: item.insuranceSalary || "Không rõ",
+            mucluong: item.salary || "Không rõ",
+          })),
       },
       {
         id: 3,
@@ -191,16 +213,18 @@ const TableScreen = ({ navigation }) => {
         title: "Quá trình tham gia Bảo hiểm y tế",
         totalTime: totalBhytTime,
 
-        data: (data3 || []).map((item) => ({
-          tu: item.startDate,
-          den: item.endDate,
-          donvi: item.companyName || "Không rõ",
-          nghe: item.position || "Không rõ",
-          diachilamviec: item.workplaceAddress || "Không rõ",
-          loaitien: item.currency || "VND",
-          tienluongdongbhxh: item.insuranceSalary || "Không rõ",
-          mucluong: item.salary || "Không rõ",
-        })),
+        data: [...(dataBhxh || [])]
+          .sort((a, b) => new Date(b.endDate) - new Date(a.endDate))
+          .map((item) => ({
+            tu: item.startDate,
+            den: item.endDate,
+            donvi: item.companyName || "Không rõ",
+            nghe: item.position || "Không rõ",
+            diachilamviec: item.workplaceAddress || "Không rõ",
+            loaitien: item.currency || "VND",
+            tienluongdongbhxh: item.insuranceSalary || "Không rõ",
+            mucluong: item.salary || "Không rõ",
+          })),
       },
       {
         id: 4,
@@ -294,7 +318,11 @@ const TableScreen = ({ navigation }) => {
     let time = item.lateTime;
 
     return (
-      <View style={{ width: SCREEN_WIDTH, flex: 1 }}>
+      <ScrollView
+        style={{ width: SCREEN_WIDTH, flex: 1, height: 500 }}
+        contentContainerStyle={{ flexGrow: 1 }}
+        nestedScrollEnabled={true} // quan trọng khi table có scroll riêng
+      >
         <View style={styles.viewtable}>
           {hasData ? (
             <View style={styles.infoBox}>
@@ -343,7 +371,7 @@ const TableScreen = ({ navigation }) => {
             />
           )}
         </View>
-      </View>
+      </ScrollView>
     );
   };
 
@@ -527,7 +555,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     width: "100%",
-
     backgroundColor: "#f2f2f2",
   },
   container: {
@@ -537,6 +564,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1, // chiếm hết phần còn lại
     paddingBottom: 8, // nhỏ cho đẹp
+    backgroundColor: "white",
   },
 
   flatList: {
@@ -555,11 +583,9 @@ const styles = StyleSheet.create({
   textNormal: {
     fontSize: 14,
     marginTop: 2,
-    color: "#a9a8ad",
+    color: "#888",
   },
-  bold: {
-    fontWeight: "600",
-  },
+
   red: {
     color: "red",
   },

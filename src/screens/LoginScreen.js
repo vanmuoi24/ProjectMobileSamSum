@@ -103,7 +103,7 @@ export default function LoginScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={["top"]}>
+    <SafeAreaView style={styles.container} edges={["top", "bottom"]}>
       {/* Status Bar */}
       <StatusBar style="light" translucent backgroundColor="transparent" />
 
@@ -172,7 +172,7 @@ export default function LoginScreen() {
             </View>
             <TextInput
               placeholder="Mã số BHXH/Số ĐDCN/CCCD"
-              placeholderTextColor="#cccccc"
+              placeholderTextColor="#999"
               style={styles.input}
               onChangeText={setUserName}
             />
@@ -184,7 +184,7 @@ export default function LoginScreen() {
             </View>
             <TextInput
               placeholder="Mật khẩu"
-              placeholderTextColor="#cccccc"
+              placeholderTextColor="#999"
               style={styles.input}
               secureTextEntry
               onChangeText={setPassword}
@@ -320,7 +320,8 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "",
+    width: "100%",
+    backgroundColor: "#f2f2f2",
   },
   background: {
     flex: 0,
@@ -365,8 +366,8 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    color: "#000",
-    fontSize: 13,
+    color: "black",
+    fontSize: 14,
     paddingHorizontal: 10,
   },
   linkRow: {
@@ -376,7 +377,7 @@ const styles = StyleSheet.create({
   },
   linkText: {
     color: "#3372b5",
-    fontSize: 13,
+    fontSize: 12,
   },
   viewlogin: {
     flexDirection: "row",
@@ -387,7 +388,7 @@ const styles = StyleSheet.create({
   },
   loginButton: {
     flex: 1,
-    paddingVertical: 9.5,
+    paddingVertical: 10,
     borderRadius: 5,
     alignItems: "center",
     justifyContent: "center",
@@ -397,7 +398,7 @@ const styles = StyleSheet.create({
   },
   loginText: {
     color: "#0068ad",
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: "700",
   },
   vnidButton: {
@@ -441,7 +442,7 @@ const styles = StyleSheet.create({
   },
   footerTop: {
     color: "#3372b5",
-    fontSize: 15,
+    fontSize: 14,
     textAlign: "center",
   },
   footerBottom: {

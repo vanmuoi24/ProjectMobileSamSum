@@ -1,13 +1,12 @@
 {
   "expo": {
     "name": "VssID",
-    "slug": "vssid",
+    "slug": "redmi",
     "version": "1.0.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+    "icon": "./assets/iconexpox.png",
+
     "splash": {
-      "image": "./assets/imageLoading.png",
+      "image": "./assets/iconexpox.png",
       "resizeMode": "cover",
       "backgroundColor": "#ffffff"
     },
@@ -16,6 +15,10 @@
       "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
         "foregroundImage": "./assets/logoID.png",
+        "backgroundColor": "#ffffff"
+      },
+      "splash": {
+        "image": "./assets/iconexpox.png",
         "resizeMode": "cover",
         "backgroundColor": "#ffffff"
       }
@@ -23,15 +26,17 @@
     "ios": {
       "bundleIdentifier": "com.muoi123.myApp",
       "splash": {
-        "image": "./assets/imageLoading.png",
+        "image": "./assets/anhnenloading.png",
         "resizeMode": "cover",
         "backgroundColor": "#ffffff"
       },
-      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "extra": {
       "eas": {
-        "projectId": "ee1456dd-f077-46e2-93f1-b8c021165ffa"
+        "projectId": "28591824-a61d-493b-84ee-ed946c9c5f73"
       }
     }
   }

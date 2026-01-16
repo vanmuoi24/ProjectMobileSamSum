@@ -121,10 +121,9 @@ const ViewDetailModal = ({ visible, onClose, data }) => {
           <View style={styles.header}>
             <TouchableOpacity onPress={onClose}>
               <Ionicons
-                name="chevron-back"
-                size={24}
-                style={{ fontWeight: "900" }}
-                color="#1976d2"
+                name="chevron-back-outline"
+                size={30}
+                color="#345886ff"
               />
             </TouchableOpacity>
             <Text style={styles.headerTitle}>Chi tiết</Text>
@@ -222,7 +221,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: "600",
-    color: "#1976d2",
+    color: "#345886ff",
   },
   timeRow: {
     flexDirection: "row",

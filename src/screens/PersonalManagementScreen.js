@@ -9,7 +9,7 @@ import {
   StatusBar as RNStatusBar,
   Platform,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Entypo, Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useNavigation } from "@react-navigation/native";
 import Header from "../components/Header";
@@ -18,6 +18,7 @@ import { UserGetById } from "../service/UserAPI";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import Taba from "../components/Taba";
+import dayjs from "dayjs";
 import { Chamthan, ChuThap, The, VongXoay } from "../../assets/icon/iconHome";
 
 export default function PersonalManagementScreen() {
@@ -32,6 +33,11 @@ export default function PersonalManagementScreen() {
     setDrawerOpen(false);
     navigation.replace("Login");
   };
+
+  function formatDate(dateString) {
+    if (!dateString) return "";
+    return dayjs(dateString).format("DD/MM/YYYY");
+  }
   console.log(dataUser.avatarUrl);
   const fetchDataUserById = async () => {
     try {
@@ -121,7 +127,9 @@ export default function PersonalManagementScreen() {
               ]}
             >
               <Text style={styles.label}>Ngày sinh</Text>
-              <Text style={styles.value}>{dataUser.dateOfBirth}</Text>
+              <Text style={styles.value}>
+                {formatDate(dataUser.dateOfBirth)}
+              </Text>
             </View>
 
             <View style={styles.infoHc}>
@@ -197,7 +205,12 @@ function MenuItem({ icon, text, onPress }) {
         </View>
 
         {/* Mũi tên bên phải */}
-        <Ionicons name="chevron-forward" size={20} color="#777" />
+        <Entypo
+          name="chevron-thin-right"
+          size={22}
+          color="#4f4f4f"
+          style={{ marginBottom: 16 }}
+        />
       </TouchableOpacity>
     </View>
   );
@@ -231,11 +244,11 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   avatar: {
-    width: 55,
-    height: 55,
+    width: 60,
+    height: 60,
     borderRadius: 50,
     marginRight: 10,
-    borderWidth: 1,
+    borderWidth: 0.5,
     borderColor: "#ccc",
   },
   userName: {
@@ -245,13 +258,13 @@ const styles = StyleSheet.create({
     marginTop: 4,
     marginLeft: 3,
   },
-  userCode: { color: "#555", fontSize: 14, marginTop: 10, marginLeft: 3 },
+  userCode: { color: "#555", fontSize: 14, marginTop: 9, marginLeft: 3 },
 
   infoRow: {
     flexDirection: "row",
     justifyContent: "space-between",
 
-    paddingVertical: 8,
+    paddingVertical: 9.5,
     borderBottomWidth: 1,
     borderBottomColor: "#cacfce",
   },
@@ -274,11 +287,11 @@ const styles = StyleSheet.create({
   },
   address: {
     color: "#4f4f4f",
-    fontSize: 15,
+    fontSize: 14,
   },
   value: {
     color: "#4f4f4f",
-    fontSize: 15,
+    fontSize: 14,
     textAlign: "right",
     lineHeight: 20,
     maxWidth: 180,
@@ -316,11 +329,12 @@ const styles = StyleSheet.create({
   },
   menuText: {
     color: "#4f4f4f",
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: "400",
+    marginTop: 5,
   },
   underline: {
-    height: 1.3,
+    height: 1,
     backgroundColor: "#878787",
     marginTop: 20,
     width: "100%",

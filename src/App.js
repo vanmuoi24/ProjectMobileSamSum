@@ -29,7 +29,7 @@ function SplashReact() {
   return (
     <View style={{ flex: 1, backgroundColor: "#ffffff" }}>
       <Image
-        source={require("../assets/imageLoading.png")} // ✅ đúng đường dẫn
+        source={require("../assets/anhnenloading.png")} // ✅ đúng đường dẫn
         style={{ width: "100%", height: "100%" }}
         resizeMode="cover" // ✅ phủ kín màn
         onError={(e) =>
@@ -52,10 +52,10 @@ export default function App() {
     (async () => {
       try {
         await Asset.fromModule(
-          require("../assets/imageLoading.png")
+          require("../assets/anhnenloading.png")
         ).downloadAsync();
         // delay nhỏ cho chắc (tránh “nháy” trên một số máy)
-        await new Promise((r) => setTimeout(r, 200));
+        await new Promise((r) => setTimeout(r, 600));
       } catch (e) {
         console.log("Preload splash error:", e);
       } finally {
@@ -93,8 +93,11 @@ export default function App() {
 
   // 👉 Build thật: để system/native splash hiển thị; có thể show spinner tạm nếu muốn
   if (!isExpoLike && (!assetsReady || !appReady)) {
-    // Giữ nguyên native splash cho đến khi app sẵn sàng (tránh hiện ảnh thứ 2)
-    return null;
+    return (
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
   }
 
   return (
